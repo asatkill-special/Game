@@ -12,18 +12,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
 
       - name: Build APK
         run: |
           mkdir -p www
           cp index.html www/index.html
-          npm install -g @capacitor/cli
           npm init -y
-          npm install @capacitor/core @capacitor/android
+          npm install --save-exact @capacitor/core@6.2.0 @capacitor/android@6.2.0 @capacitor/cli@6.2.0
           npx cap init MyGame com.example.mygame --web-dir www
           npx cap add android
           cd android
